@@ -5,747 +5,1221 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Linverse，面向中国高中生的 AI 学习助手，照着课本讲题，按考试的规矩答题">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf4fa">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101923">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232e648c'/%3E%3Cpath d='M12 10v20h17' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <title>Linverse · 照着课本讲题，按考试的规矩答题</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f9ff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232563eb'/%3E%3Cpath d='M13 10v20h16' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Linverse · AI 学习助手</title>
   <style>
     :root {
       color-scheme: light dark;
-      --canvas: #edf4fa;
-      --paper: #fcfdff;
-      --paper-edge: #d9e5f0;
-      --surface: #f1f6fb;
-      --surface-hover: #e6eff8;
-      --ink: #20394e;
-      --secondary: #50697e;
-      --muted: #637b8f;
-      --accent: #2e648c;
-      --accent-hover: #245577;
-      --on-accent: #ffffff;
-      --line: #dce6ef;
-      --header: rgba(237, 244, 250, .88);
-      --cover: #d3e6f6;
-      --cover-ink: #244f73;
-      --cover-line: rgba(57, 105, 143, .22);
-      --cover-glow: rgba(159, 194, 225, .27);
-      --rule: rgba(72, 115, 151, .09);
-      --shadow: 0 24px 72px rgba(54, 91, 121, .07);
-      --book-shadow: 12px 22px 40px rgba(42, 77, 106, .14);
-      --button-shadow: 0 5px 14px rgba(46, 100, 140, .14);
-      --ease: cubic-bezier(.22, 1, .36, 1);
+      --bg: #f5f9ff;
+      --bg-soft: #ecf3fd;
+      --card: #ffffff;
+      --card-border: rgba(37, 99, 235, 0.10);
+      --ink: #0e1a2e;
+      --ink-2: #42536e;
+      --ink-3: #5e7391;
+      --blue: #2563eb;
+      --blue-strong: #1d4fd0;
+      --blue-soft: rgba(37, 99, 235, 0.08);
+      --blue-chip: rgba(37, 99, 235, 0.12);
+      --on-blue: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.72);
+      --nav-border: rgba(37, 99, 235, 0.12);
+      --shadow: 0 12px 32px rgba(30, 80, 180, 0.10);
+      --shadow-lg: 0 24px 60px rgba(30, 80, 180, 0.14);
+      --button-shadow: 0 10px 24px rgba(37, 99, 235, 0.26);
+      --wash: radial-gradient(58rem 30rem at 50% -8rem, rgba(96, 165, 250, 0.20), rgba(96, 165, 250, 0) 62%);
+      --math-font: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+      --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --canvas: #101923;
-        --paper: #17232f;
-        --paper-edge: #344556;
-        --surface: #1c2c3a;
-        --surface-hover: #243a4c;
-        --ink: #e0eaf3;
-        --secondary: #b0c2d3;
-        --muted: #9aafc2;
-        --accent: #a4ccef;
-        --accent-hover: #c2dff7;
-        --on-accent: #142637;
-        --line: #304253;
-        --header: rgba(16, 25, 35, .88);
-        --cover: #29455e;
-        --cover-ink: #d0e5f7;
-        --cover-line: rgba(187, 214, 237, .23);
-        --cover-glow: rgba(60, 105, 145, .2);
-        --rule: rgba(173, 206, 234, .08);
-        --shadow: 0 24px 72px rgba(0, 0, 0, .13);
-        --book-shadow: 12px 22px 40px rgba(0, 0, 0, .25);
-        --button-shadow: 0 5px 14px rgba(0, 0, 0, .15);
+        --bg: #0b1220;
+        --bg-soft: #0e1830;
+        --card: #142033;
+        --card-border: rgba(125, 181, 255, 0.14);
+        --ink: #e8f0fc;
+        --ink-2: #a9bcd8;
+        --ink-3: #98aecb;
+        --blue: #7db5ff;
+        --blue-strong: #a8ccff;
+        --blue-soft: rgba(125, 181, 255, 0.10);
+        --blue-chip: rgba(125, 181, 255, 0.16);
+        --on-blue: #0b1220;
+        --nav-bg: rgba(16, 27, 46, 0.72);
+        --nav-border: rgba(125, 181, 255, 0.16);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --button-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+        --wash: radial-gradient(58rem 30rem at 50% -8rem, rgba(59, 110, 220, 0.22), rgba(59, 110, 220, 0) 62%);
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 104px; }
     body {
+      position: relative;
+      isolation: isolate;
       margin: 0;
-      background: var(--canvas);
+      min-width: 0;
+      background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
-    h1, h2, h3, p, figure, dl, dd { margin: 0; }
-    h1, h2, h3 { line-height: 1.35; }
-    a { color: inherit; text-decoration: none; }
+    body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 46rem;
+      background: var(--wash);
+      pointer-events: none;
+    }
+    h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p, li, dd, a { overflow-wrap: anywhere; }
+    a { color: inherit; }
     button { font: inherit; cursor: pointer; }
     a, button { touch-action: manipulation; }
-    button, a, section, article, div { min-width: 0; }
-    button, input { max-width: 100%; }
-    svg { display: block; flex-shrink: 0; }
-    sup, sub { line-height: 0; font-size: .65em; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    main, section, article, header, footer, nav, div { min-width: 0; }
+    button { max-width: 100%; }
+    sup, sub { font-size: 0.7em; line-height: 0; }
     [hidden] { display: none !important; }
-    .container { width: calc(100% - 40px); max-width: 1160px; margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    ::selection { background: var(--blue-chip); color: var(--ink); }
+
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .svg-icon {
+      display: block;
+      width: 24px;
+      height: 24px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .wrap { position: relative; width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+    .section { padding-block: 36px; }
+    .section-gap { margin-top: 40px; }
+    .section-header { margin-bottom: 32px; }
+    .kicker { color: var(--blue); text-align: center; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; }
+    .sec-title {
+      margin-top: 12px;
+      text-align: center;
+      font-size: clamp(28px, 6.4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .sec-sub { max-width: 42em; margin: 14px auto 0; color: var(--ink-2); text-align: center; }
+    .sec-sub strong { color: var(--ink); font-weight: 600; }
+    .fine-print { color: var(--ink-3); font-size: 13px; line-height: 1.8; }
+    .text-link { color: var(--blue); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .math { font-family: var(--math-font); }
+    .nowrap { white-space: nowrap; }
+
     .skip-link {
       position: fixed;
-      top: 12px;
+      z-index: 100;
+      top: 14px;
       left: 20px;
-      z-index: 20;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--on-accent);
-      transform: translateY(-160%);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--on-blue);
+      text-decoration: none;
+      transform: translateY(-180%);
     }
     .skip-link:focus { transform: translateY(0); }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--header);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+
+    .nav-shell {
+      position: fixed;
+      z-index: 50;
+      top: max(14px, env(safe-area-inset-top));
+      right: 0;
+      left: 0;
+      padding-inline: 16px;
     }
-    .nav { display: flex; align-items: center; gap: 16px; min-height: 76px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 650; letter-spacing: -.7px; }
-    .brand-mark { color: var(--accent); width: 29px; height: 29px; }
-    .nav-links { display: none; margin-inline: auto; gap: clamp(12px, 1.8vw, 24px); }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--secondary); font-size: 13px; }
-    .nav-links a:hover, .text-link:hover { color: var(--accent); }
-    .nav > .button { margin-left: 0; }
-    .mobile-nav { position: relative; margin-left: auto; }
-    .mobile-nav summary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--secondary); font-size: 12px; cursor: pointer; list-style: none; }
-    .mobile-nav summary::-webkit-details-marker { display: none; }
-    .mobile-nav summary svg { width: 16px; height: 16px; }
-    .mobile-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 12; display: none; width: min(250px, calc(100vw - 40px)); padding: 6px 12px; border: 1px solid var(--paper-edge); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
-    .mobile-nav[open] .mobile-menu { display: grid; }
-    .mobile-menu a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--secondary); font-size: 13px; }
-    .mobile-menu a:last-child { border-bottom: 0; }
-    .button {
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 1064px;
+      margin-inline: auto;
+      padding: 8px 10px 8px 22px;
+      border: 1px solid var(--nav-border);
+      border-radius: 999px;
+      background: var(--nav-bg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    }
+    .brand { flex: none; margin-right: auto; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+    .brand span, .foot-brand span { color: var(--blue); }
+    .nav-links { display: none; align-items: center; gap: 4px; }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--ink-2);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 8px;
       min-height: 48px;
-      max-width: 100%;
-      padding: 12px 22px;
+      padding: 12px 26px;
       border: 1px solid transparent;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 14px;
+      border-radius: 999px;
+      font-size: 16px;
       font-weight: 600;
-      box-shadow: var(--button-shadow);
-      transition: transform .35s var(--ease), background-color .25s ease, box-shadow .35s ease;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 180ms var(--ease), background-color 180ms ease, border-color 180ms ease;
     }
-    .button-small { min-height: 44px; padding: 9px 16px; font-size: 13px; border-radius: 10px; }
-    .button:active { transform: scale(.97); }
-    .arrow { width: 17px; height: 17px; transition: transform .35s var(--ease); }
-    .sheet {
-      margin-top: 20px;
-      background: var(--paper);
-      border: 1px solid var(--paper-edge);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-    }
-    .section-inner { padding: 38px 22px; }
-    .eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
-    .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; }
-    .hero { display: grid; gap: 24px; padding-top: 38px; padding-bottom: 20px; }
-    .hero-copy { align-self: center; }
-    .version { display: inline-flex; align-items: center; gap: 9px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--secondary); font-size: 11px; letter-spacing: .3px; }
-    .version::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-    .hero-label { margin-top: 26px; color: var(--secondary); font-size: 13px; }
-    h1 { margin-top: 12px; font-size: clamp(28px, 4.15vw, 52px); font-weight: 600; letter-spacing: -.055em; line-height: 1.45; }
-    h1 span { display: block; }
-    h1 .accent { color: var(--accent); }
-    .hero-description { max-width: 30em; margin-top: 20px; color: var(--secondary); font-size: 14px; line-height: 1.9; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 28px; }
-    .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--secondary); font-size: 13px; transition: color .2s ease; }
-    .text-link span { border-bottom: 1px solid var(--line); }
-    .cover-scene { position: relative; display: grid; place-items: center; padding: 28px 18px 30px; isolation: isolate; overflow: hidden; }
-    .cover-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, var(--cover-glow), transparent 68%); }
-    .book {
-      position: relative;
-      width: min(100%, 250px);
-      aspect-ratio: 4 / 5;
-      color: var(--cover-ink);
-      transform: rotate(-5deg);
-      animation: book-arrive 1s var(--ease) both;
-    }
-    .book::before { content: ""; position: absolute; inset: 8px -6px -7px 7px; border: 1px solid var(--paper-edge); border-radius: 5px 13px 13px 5px; background: repeating-linear-gradient(to bottom, var(--paper) 0 3px, var(--paper-edge) 3px 4px); }
-    .book-cover { position: relative; display: flex; flex-direction: column; height: 100%; padding: 25px 24px 22px 30px; border: 1px solid var(--cover-line); border-radius: 5px 12px 12px 5px; background: var(--cover); box-shadow: var(--book-shadow); }
-    .book-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 11px; border-left: 1px solid var(--cover-line); }
-    .bookmark { position: absolute; top: -1px; right: 27px; width: 22px; height: 42px; background: var(--cover-ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%); }
-    .book-brand { font-size: 18px; font-weight: 600; letter-spacing: -.4px; }
-    .book-edition { margin-top: 2px; opacity: .75; font-size: 9px; letter-spacing: 2px; }
-    .book-title { margin-top: auto; font-size: 35px; font-weight: 500; line-height: 1.4; letter-spacing: 2px; }
-    .book-rule { width: 30px; height: 1px; margin-top: 17px; background: currentColor; opacity: .5; }
-    .book-caption { margin-top: 14px; font-size: 10px; letter-spacing: 2px; }
-    .book-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 22px; font-size: 9px; letter-spacing: 1px; }
-    .book-bottom svg { width: 25px; height: 25px; }
-    .snapshot { padding-top: 25px; padding-bottom: 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .snapshot-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-bottom: 22px; font-size: 11px; color: var(--muted); letter-spacing: .5px; }
-    .snapshot-heading h2 { font-size: inherit; font-weight: 500; }
-    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
-    .stat + .stat { border-left: 0; padding-left: 0; }
-    .stat:nth-child(even) { border-left: 1px solid var(--line); padding-left: 12px; }
-    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); padding-top: 14px; }
-    .stat dt { color: var(--secondary); font-size: 11px; }
-    .stat dd:not(.stat-detail) { margin-top: 6px; color: var(--accent); font-size: clamp(29px, 4vw, 42px); font-weight: 500; letter-spacing: -1.5px; font-variant-numeric: lining-nums tabular-nums; line-height: 1.25; }
-    .stat dd:not(.stat-detail) > span { margin-left: 4px; font-size: 11px; letter-spacing: 0; color: var(--muted); }
-    .stat-detail { margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.7; }
-    .stat-detail span { display: block; }
-    .section-title { margin-top: 12px; font-size: clamp(26px, 3.5vw, 38px); font-weight: 550; letter-spacing: -1.2px; }
-    .section-description { margin-top: 12px; color: var(--secondary); font-size: 13px; line-height: 1.9; }
-    .highlights { border-top: 1px solid var(--line); }
-    .specialty-list { margin-top: 27px; border-top: 1px solid var(--line); }
-    .specialty-card { display: grid; gap: 20px; padding: 25px 0; border-bottom: 1px solid var(--line); }
-    .specialty-heading { align-self: start; }
-    .specialty-index { color: var(--muted); font-size: 10px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-    .specialty-heading h3 { margin-top: 8px; font-size: 22px; font-weight: 550; letter-spacing: -.7px; }
-    .specialty-heading p { margin-top: 7px; color: var(--secondary); font-size: 12px; line-height: 1.85; }
-    .specialty-body { display: grid; gap: 16px; }
-    .detail-intro { color: var(--secondary); font-size: 13px; line-height: 1.9; }
-    .detail-intro strong { color: var(--ink); font-weight: 600; }
-    .use-flow { display: grid; gap: 9px; }
-    .flow-item { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-    .flow-number { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--paper-edge); border-radius: 50%; color: var(--accent); font-size: 10px; font-variant-numeric: tabular-nums; }
-    .flow-item strong { display: block; font-size: 12px; font-weight: 600; }
-    .flow-item p { margin-top: 3px; color: var(--secondary); font-size: 11px; line-height: 1.75; }
-    .answer-order { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .answer-order span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--secondary); font-size: 10px; }
-    .answer-order b { color: var(--muted); font-size: 10px; font-weight: 400; }
-    .example-box { padding: 15px; border-left: 2px solid var(--accent); background: var(--surface); }
-    .example-label { display: inline-flex; margin-bottom: 8px; color: var(--accent); font-size: 10px; letter-spacing: .4px; }
-    .example-box p { color: var(--secondary); font-size: 12px; line-height: 1.85; }
-    .example-box p + p { margin-top: 6px; }
-    .example-box strong { color: var(--ink); font-weight: 600; }
-    .knowledge-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .knowledge-number { padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-    .knowledge-number strong { display: block; color: var(--accent); font-size: 25px; font-weight: 500; letter-spacing: -.6px; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .knowledge-number span { display: block; margin-top: 5px; color: var(--secondary); font-size: 10px; line-height: 1.65; }
-    .subject-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .subject-count { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--secondary); font-size: 11px; }
-    .subject-count strong { color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .citation-card { padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-    .citation-card h4 { font-size: 12px; font-weight: 600; }
-    .citation-card dl { margin-top: 7px; }
-    .citation-row { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 11px; }
-    .citation-row dt { color: var(--muted); }
-    .citation-row dd { color: var(--secondary); overflow-wrap: anywhere; }
-    .fine-print { color: var(--muted); font-size: 10px; line-height: 1.8; }
-    .symbol-groups { display: grid; gap: 10px; }
-    .symbol-group { padding: 13px; border: 1px solid var(--line); border-radius: 9px; }
-    .symbol-group h4 { color: var(--secondary); font-size: 11px; font-weight: 600; }
-    .symbol-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .symbol-list span { display: inline-grid; min-width: 34px; min-height: 34px; place-items: center; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-size: 15px; }
-    .formula-samples { display: grid; gap: 10px; }
-    .formula-sample { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: center; padding: 13px; border: 1px solid var(--line); border-radius: 9px; }
-    .formula-sample > span:first-child { color: var(--muted); font-size: 10px; }
-    .math-display { color: var(--ink); font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-size: 20px; }
-    .fraction { display: inline-grid; min-width: 34px; vertical-align: middle; text-align: center; font-size: 16px; line-height: 1.25; }
-    .fraction span:first-child { padding: 0 4px 2px; border-bottom: 1px solid currentColor; }
-    .fraction span:last-child { padding: 2px 4px 0; }
-    .radical { display: inline-flex; align-items: flex-start; font-size: 23px; line-height: 1.1; }
-    .radical > span { display: inline-block; margin: 3px 0 0 2px; padding: 1px 4px 0; border-top: 1px solid currentColor; font-size: 15px; white-space: nowrap; }
-    .demo-notebook { display: grid; margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-    .problem { position: relative; display: flex; flex-direction: column; padding: 24px 20px; background: var(--surface); border-radius: 15px 15px 0 0; border-bottom: 1px solid var(--line); }
-    .problem-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--secondary); font-size: 11px; }
-    .example-badge { padding: 2px 8px; border: 1px solid var(--paper-edge); border-radius: 5px; color: var(--accent); font-size: 10px; }
-    .problem-title { margin-top: 24px; color: var(--secondary); font-size: 13px; font-weight: 400; }
-    .equation { margin-top: 8px; font-size: clamp(23px, 3vw, 30px); font-weight: 500; letter-spacing: -.5px; line-height: 1.5; }
-    .problem-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
-    .tag { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--secondary); font-size: 10px; }
-    .problem-note { max-width: 20em; margin-top: auto; padding-top: 25px; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .response { padding: 18px 16px 20px; }
-    .view-switch { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); isolation: isolate; }
-    .view-switch::before { content: ""; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 7px; box-shadow: 0 2px 5px var(--rule); transition: transform .45s var(--ease); }
-    .view-switch[data-view="reference"]::before { transform: translateX(100%); }
-    .view-switch button { min-height: 44px; padding: 8px 4px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; transition: color .25s ease; }
-    .view-switch button[aria-selected="true"] { color: var(--accent); }
-    .panel-stack { min-height: 370px; margin-top: 24px; }
-    .view-panel { outline-offset: 7px; animation: page-arrive .4s var(--ease) both; }
-    .panel-label { color: var(--muted); font-size: 10px; letter-spacing: .8px; }
-    .view-panel h3 { margin-top: 7px; font-size: 18px; font-weight: 550; letter-spacing: -.3px; }
-    .steps { display: grid; gap: 17px; margin: 24px 0 0; padding: 0; list-style: none; }
-    .step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
-    .step-number { display: grid; place-items: center; align-self: start; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 10px; font-variant-numeric: tabular-nums; }
-    .step-title { font-size: 12px; font-weight: 600; }
-    .step-detail { margin-top: 3px; font-size: 12px; color: var(--secondary); line-height: 1.8; overflow-wrap: anywhere; }
-    .math-line { font-size: 16px; letter-spacing: -.2px; }
-    .answer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-top: 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-    .answer-label { color: var(--secondary); font-size: 10px; }
-    .answer-value { color: var(--accent); font-size: 18px; font-weight: 550; }
-    .panel-note { margin-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .reference-note { margin-top: 18px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--secondary); font-size: 12px; line-height: 1.9; }
-    .reference-fields { margin-top: 22px; }
-    .reference-fields > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-    .reference-fields dt { color: var(--muted); }
-    .reference-fields dd { color: var(--secondary); }
-    .demo-caption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: 14px; color: var(--muted); font-size: 10px; }
-    .demo-caption span:first-child { color: var(--accent); }
-    .features { border-top: 1px solid var(--line); }
-    .feature-grid { display: grid; margin-top: 28px; gap: 14px; }
-    .feature { position: relative; padding: 22px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-    .feature-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .feature-icon { width: 24px; height: 24px; color: var(--accent); }
-    .feature-index { color: var(--muted); font-size: 10px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-    .feature h3 { margin-top: 22px; font-size: 18px; font-weight: 550; letter-spacing: -.4px; }
-    .feature p { max-width: 30em; margin-top: 9px; color: var(--secondary); font-size: 12px; line-height: 1.9; }
-    .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-    .start { display: grid; gap: 28px; border-top: 1px solid var(--line); border-radius: 0 0 21px 21px; background: var(--surface); }
-    .start .section-title { max-width: 12em; }
-    .entry-links { display: grid; gap: 9px; }
-    .entry-link { display: grid; grid-template-columns: minmax(0, 1fr) 18px; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); transition: border-color .25s ease, transform .35s var(--ease); }
-    .entry-link strong { display: block; font-size: 13px; font-weight: 600; }
-    .entry-link small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
-    .entry-link svg { width: 17px; height: 17px; color: var(--accent); transition: transform .35s var(--ease); }
-    .site-footer { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 23px; padding-bottom: max(26px, env(safe-area-inset-bottom)); color: var(--muted); font-size: 10px; }
-    .footer-name { color: var(--secondary); font-weight: 600; letter-spacing: .3px; }
-    .hero-copy { animation: page-arrive .8s var(--ease) both; }
+    .btn .svg-icon { width: 18px; height: 18px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--blue); color: var(--on-blue); box-shadow: var(--button-shadow); }
+    .btn-ghost { border-color: var(--card-border); background: var(--card); color: var(--ink); }
+    .btn-small { flex: none; min-height: 44px; padding: 8px 20px; font-size: 15px; }
 
-    @keyframes page-arrive {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero { padding-top: calc(148px + env(safe-area-inset-top)); padding-bottom: 8px; text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 100%;
+      padding: 7px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink-2);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 600;
     }
-    @keyframes book-arrive {
-      from { opacity: 0; transform: translateY(18px) rotate(-8deg); }
-      to { opacity: 1; transform: translateY(0) rotate(-5deg); }
+    .status-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--blue); }
+    .hero h1 { margin-top: 26px; font-size: clamp(58px, 13vw, 104px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+    .hero h1 span { color: var(--blue); }
+    .tagline { margin-top: 22px; font-size: clamp(27px, 6vw, 40px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+    .hero-desc { max-width: 36em; margin: 20px auto 0; color: var(--ink-2); font-size: 16px; }
+    .hero-desc strong { color: var(--ink); font-weight: 600; }
+    .hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+    .stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 44px; }
+    .stat { padding: 24px 18px 22px; border: 1px solid var(--card-border); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+    .stat-num { color: var(--blue); font-size: clamp(36px, 6vw, 44px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat-label { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+    .stat-detail { margin-top: 6px; color: var(--ink-3); font-size: 12px; }
+    .hero-footnote { margin-top: 16px; color: var(--ink-3); font-size: 13px; }
+
+    .demo-card {
+      max-width: 760px;
+      margin: 34px auto 0;
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow-lg);
     }
+    .demo-head { display: flex; align-items: center; gap: 10px; padding: 18px 20px 0; }
+    .demo-avatar { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 11px; background: var(--blue); color: var(--on-blue); font-size: 17px; font-weight: 800; }
+    .demo-name { font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .demo-subtitle { margin-top: 3px; color: var(--ink-3); font-size: 12px; line-height: 1.4; }
+    .demo-tag { flex: none; margin-left: auto; padding: 5px 10px; border-radius: 999px; background: var(--blue-chip); color: var(--blue); font-size: 12px; font-weight: 600; }
+    .demo-body { padding: 20px; }
+    .bubble-user { width: fit-content; max-width: 100%; margin-left: auto; padding: 12px 16px; border-radius: 18px 18px 5px 18px; background: var(--blue); color: var(--on-blue); }
+    .bubble-user .math { font-size: 18px; }
+    .demo-switch { display: flex; justify-content: center; margin-top: 20px; }
+    .seg { display: inline-grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 360px; padding: 4px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--card); box-shadow: var(--shadow); }
+    .seg button { min-height: 44px; padding: 8px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease); }
+    .seg button[aria-selected="true"] { background: var(--blue); color: var(--on-blue); }
+    .seg button:active { transform: scale(0.97); }
+    .demo-panel-stack { margin-top: 20px; }
+    .view-panel { padding: 20px 18px; border-radius: 5px 18px 18px 18px; background: var(--bg-soft); }
+    .panel-label { color: var(--blue); font-size: 12px; font-weight: 700; }
+    .view-panel h3 { margin-top: 8px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+    .answer-lead { margin-top: 16px; color: var(--ink-2); font-size: 15px; }
+    .answer-label { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .answer-heading { margin-top: 18px; font-size: 14px; font-weight: 700; }
+    .answer-copy { margin-top: 5px; color: var(--ink-2); font-size: 15px; }
+    .demo-steps { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .demo-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 14px; background: var(--card); }
+    .step-index { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 700; }
+    .step-title { font-size: 14px; font-weight: 600; }
+    .step-detail { margin-top: 4px; color: var(--ink-2); font-size: 14px; }
+    .step-detail.math { font-size: 19px; }
+    .final-answer { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--blue-chip); }
+    .final-answer .math { color: var(--blue); font-size: 21px; font-weight: 600; }
+    .panel-note { margin-top: 14px; color: var(--ink-3); font-size: 13px; }
+    .reference-intro { margin-top: 14px; color: var(--ink-2); font-size: 15px; }
+    .reference-fields { display: grid; gap: 10px; margin-top: 18px; }
+    .reference-fields > div { padding: 13px 14px; border-radius: 14px; background: var(--card); }
+    .reference-fields dt { color: var(--ink); font-size: 13px; font-weight: 700; }
+    .reference-fields dd { margin-top: 5px; color: var(--ink-2); font-size: 14px; }
+    .demo-caption { margin-top: 18px; text-align: center; }
+    .demo-caption strong { display: block; color: var(--blue); font-size: 13px; font-weight: 600; }
+    .demo-caption span { display: block; margin-top: 5px; color: var(--ink-3); font-size: 12px; }
+    .keyboard-hint { margin-top: 14px; color: var(--ink-3); text-align: center; font-size: 12px; }
+
+    .group-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin: 36px 0 16px; }
+    .group-label h3 { font-size: 20px; font-weight: 800; }
+    .group-label p { color: var(--ink-3); font-size: 14px; }
+    .cards, .flow, .detail-grid, .symbol-groups, .formula-samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .fcard { padding: 24px 22px; border: 1px solid var(--card-border); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 16px; border-radius: 14px; background: var(--blue-soft); color: var(--blue); }
+    .fcard h3, .fcard h4 { margin-bottom: 8px; font-size: 18px; font-weight: 700; line-height: 1.45; }
+    .fcard > p { color: var(--ink-2); font-size: 15px; }
+    .fcard > p + p { margin-top: 10px; }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .card-link .svg-icon { width: 16px; height: 16px; }
+    .card-note { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--bg-soft); color: var(--ink-2); font-size: 14px; }
+    .card-note strong { color: var(--ink); font-weight: 600; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; }
+    .mini-list { display: grid; gap: 8px; margin: 14px 0 0; padding-left: 19px; color: var(--ink-2); font-size: 14px; }
+    .badge-card { grid-column: 1 / -1; }
+    .badge-intro { max-width: 48em; }
+    .achievement-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+    .achievement { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--bg-soft); font-size: 14px; font-weight: 600; }
+    .achievement .svg-icon { width: 22px; height: 22px; color: var(--blue); }
+
+    .detail-card { margin-top: 20px; padding: 24px 22px; border: 1px solid var(--card-border); border-radius: 26px; background: var(--card); box-shadow: var(--shadow); }
+    .detail-card > h3 { font-size: 21px; font-weight: 700; line-height: 1.45; }
+    .detail-card > p { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
+    .detail-grid { margin-top: 20px; }
+    .detail-item { padding: 18px; border-radius: 18px; background: var(--bg-soft); }
+    .detail-item h4 { font-size: 16px; font-weight: 700; }
+    .detail-item p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+    .flow-number { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 28px; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .flow .fcard h3 { margin-bottom: 8px; }
+    .flow .card-note { margin-top: 16px; }
+    .answer-order { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .answer-order span { padding: 7px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 14px; font-weight: 600; }
+    .answer-order b { color: var(--ink-3); font-size: 14px; font-weight: 400; }
+    .format-note { display: grid; gap: 10px; margin-top: 20px; color: var(--ink-2); font-size: 15px; }
+    .format-note strong { color: var(--ink); font-weight: 600; }
+    .example-box { margin-top: 20px; padding: 18px; border-radius: 18px; background: var(--bg-soft); }
+    .example-label { display: block; margin-bottom: 10px; color: var(--blue); font-size: 13px; font-weight: 700; }
+    .example-box p { color: var(--ink-2); font-size: 14px; }
+    .example-box p + p { margin-top: 8px; }
+    .example-box strong { color: var(--ink); font-weight: 600; }
+    .example-box .fine-print { margin-top: 12px; color: var(--ink-3); font-size: 12px; }
+    .knowledge-count { margin-bottom: 12px; color: var(--blue); font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .knowledge-count small { margin-left: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+    .citation-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
+    .citation-fields > div { padding: 18px; border-radius: 18px; background: var(--bg-soft); }
+    .citation-fields dt { color: var(--ink); font-size: 15px; font-weight: 700; }
+    .citation-fields dd { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+    .detail-card > .fine-print { color: var(--ink-3); font-size: 13px; }
+
+    .symbol-group { padding: 20px; border: 1px solid var(--card-border); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .symbol-group h3 { font-size: 18px; font-weight: 700; }
+    .symbol-group p { margin-top: 7px; color: var(--ink-2); font-size: 14px; }
+    .symbol-list { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .symbol-list span { display: inline-grid; min-width: 36px; min-height: 36px; place-items: center; padding: 5px 9px; border-radius: 10px; background: var(--bg-soft); color: var(--ink); font-family: var(--math-font); font-size: 18px; line-height: 1.4; }
+    .symbol-list .word-key { font-size: 16px; }
+    .symbol-list .fraction { display: inline-flex; padding: 0; background: transparent; }
+    .symbol-list .fraction > span { display: block; min-width: 0; min-height: 0; border-radius: 0; background: transparent; font-size: 15px; line-height: 1.2; }
+    .symbol-list .fraction > .numerator { padding: 0 4px 2px; }
+    .symbol-list .fraction > .denominator { padding: 2px 4px 0; }
+    .symbol-list .fraction-key { min-width: 52px; min-height: 48px; }
+    .usage-steps { display: grid; gap: 12px; margin: 18px 0 0; padding-left: 22px; color: var(--ink-2); font-size: 15px; }
+    .usage-steps strong { color: var(--ink); font-weight: 600; }
+    .formula-samples { margin-top: 20px; }
+    .formula {
+      margin-top: 14px;
+      padding: 16px 12px;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      text-align: center;
+      font-family: var(--math-font);
+      font-size: 21px;
+      line-height: 1.8;
+    }
+    .formula--compact { font-size: 18px; }
+    .formula-line { display: inline-block; white-space: nowrap; }
+    .fraction { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin-inline: 3px; text-align: center; line-height: 1.2; }
+    .numerator { display: block; padding: 0 0.3em 0.14em; border-bottom: 1.5px solid currentColor; }
+    .denominator { display: block; padding: 0.14em 0.3em 0; }
+    .radical { display: inline-flex; align-items: flex-start; vertical-align: middle; white-space: nowrap; }
+    .root-sign { margin-top: 0.04em; font-size: 1.42em; line-height: 1.1; }
+    .root-content { display: inline-block; padding: 0.2em 0.15em 0.05em; border-top: 1.5px solid currentColor; line-height: 1.25; }
+    .formula-caption { margin-top: 8px; color: var(--ink-3); text-align: center; font-size: 12px; }
+
+    .manifesto { padding: 48px 22px 40px; border: 1px solid var(--card-border); border-radius: 28px; background: var(--card); box-shadow: var(--shadow-lg); text-align: center; }
+    .manifesto h2 { margin-top: 12px; font-size: clamp(30px, 7vw, 44px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+    .manifesto h2 span { color: var(--blue); }
+    .manifesto-copy { max-width: 32em; margin: 16px auto 0; color: var(--ink-2); }
+    .manifesto > .btn { margin-top: 28px; }
+    .entry-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 940px; margin: 32px auto 0; }
+    .entry-link { display: grid; grid-template-columns: minmax(0, 1fr) 18px; align-items: center; gap: 12px; min-height: 86px; padding: 16px; border: 1px solid var(--card-border); border-radius: 18px; background: var(--bg-soft); text-align: left; text-decoration: none; transition: transform 180ms var(--ease), border-color 180ms ease; }
+    .entry-link strong { display: block; font-size: 15px; font-weight: 700; }
+    .entry-link small { display: block; margin-top: 5px; color: var(--ink-2); font-size: 12px; overflow-wrap: anywhere; }
+    .entry-link .svg-icon { width: 18px; height: 18px; color: var(--blue); }
+
+    .site-footer { margin-top: 72px; padding: 44px 0 max(32px, env(safe-area-inset-bottom)); }
+    .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .foot-brand { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+    .foot-tag { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
+    .foot-version { margin-top: 12px; color: var(--ink-3); font-size: 13px; }
+    .foot-col h3 { margin-bottom: 10px; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .foot-col a { display: flex; align-items: center; min-height: 44px; padding-block: 8px; color: var(--ink-2); font-size: 14px; text-decoration: none; }
+    .foot-bottom { margin-top: 32px; color: var(--ink-3); text-align: center; font-size: 13px; }
+
+    @media (min-width: 640px) {
+      .hero-cta { flex-direction: row; justify-content: center; align-items: center; }
+      .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 720px) {
+      .nav-links { display: inline-flex; }
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat { padding: 28px 16px 24px; }
+      .cards, .flow, .detail-grid, .symbol-groups, .formula-samples, .citation-fields, .entry-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .detail-card { padding: 28px; }
+      .manifesto { padding: 52px 28px 44px; }
+      .foot-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+      .seg button { padding-inline: 20px; font-size: 15px; }
+    }
+
+    @media (min-width: 1000px) {
+      .achievement-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
     @media (hover: hover) and (pointer: fine) {
-      .button:hover { background: var(--accent-hover); transform: translateY(-2px); }
-      .button:hover .arrow { transform: translateX(3px); }
-      .entry-link:hover { border-color: var(--accent); transform: translateY(-2px); }
-      .entry-link:hover svg { transform: translate(2px, -2px); }
+      .nav-links a:hover { background: var(--blue-soft); color: var(--ink); }
+      .btn-primary:hover { background: var(--blue-strong); transform: translateY(-2px); }
+      .btn-ghost:hover { border-color: var(--blue); transform: translateY(-2px); }
+      .card-link:hover, .foot-col a:hover { color: var(--blue-strong); }
+      .entry-link:hover { border-color: var(--blue); transform: translateY(-2px); }
     }
-    @media (min-width: 600px) {
-      .container { width: calc(100% - 64px); }
-      .section-inner { padding: 46px 38px; }
-      .hero { padding-top: 50px; padding-bottom: 30px; }
-      .hero-label { font-size: 14px; }
-      .stats { gap: 18px 20px; }
-      .stat:nth-child(even) { padding-left: 20px; }
-      .stat:nth-child(n + 3) { padding-top: 16px; }
-      .stat dt { font-size: 12px; }
-      .stat-detail { font-size: 11px; }
-      .stat-detail span { display: inline; }
-      .stat-detail span + span { margin-left: 8px; }
-      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .response { padding: 25px; }
-      .view-switch button { font-size: 13px; }
-      .use-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .symbol-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .formula-samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 760px) {
-      .nav-links { display: flex; }
-      .mobile-nav { display: none; }
-    }
-    @media (min-width: 900px) {
-      .container { width: calc(100% - 80px); }
-      .sheet { margin-top: 30px; }
-      .section-inner { padding: 58px 54px; }
-      .hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; padding-top: 58px; padding-bottom: 48px; }
-      .hero-description { font-size: 15px; }
-      .hero-actions { margin-top: 32px; }
-      .cover-scene { padding: 24px 10px 28px; }
-      .book { width: min(100% - 22px, 278px); }
-      .book-cover { padding-top: 28px; padding-bottom: 24px; }
-      .book-title { font-size: 41px; }
-      .snapshot { padding-top: 28px; padding-bottom: 32px; }
-      .snapshot-heading { margin-bottom: 24px; }
-      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-      .stat + .stat, .stat:nth-child(even) { border-left: 1px solid var(--line); padding-left: 15px; }
-      .stat:first-child { border-left: 0; padding-left: 0; }
-      .stat:nth-child(n + 3) { border-top: 0; padding-top: 0; }
-      .section-description { font-size: 14px; }
-      .demo-notebook { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); margin-top: 32px; }
-      .problem { padding: 30px 24px; border-bottom: 0; border-right: 1px solid var(--line); border-radius: 15px 0 0 15px; }
-      .problem-title { margin-top: 45px; }
-      .equation { font-size: 28px; }
-      .response { padding: 28px; }
-      .panel-stack { min-height: 355px; }
-      .step-title, .step-detail { font-size: 13px; }
-      .step-detail.math-line { font-size: 17px; }
-      .specialty-card { grid-template-columns: minmax(0, .75fr) minmax(0, 1.55fr); gap: 32px; padding: 32px 0; }
-      .specialty-heading h3 { font-size: 25px; }
-      .specialty-body { gap: 18px; }
-      .feature { padding: 26px; }
-      .feature p { font-size: 13px; }
-      .start { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 60px; align-items: center; }
-      .site-footer { font-size: 11px; }
-    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .button:hover, .button:active, .entry-link:hover, .button:hover .arrow, .entry-link:hover svg { transform: none; }
+      .btn:hover, .btn:active, .seg button:active, .entry-link:hover { transform: none; }
     }
   </style>
 </head>
 <body id="top">
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6"/>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10"/>
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path d="M3 6h4l2-3h6l2 3h4v14H3z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M3 4h5a4 4 0 0 1 4 4v13a4 4 0 0 0-4-3H3z"/>
+        <path d="M21 4h-5a4 4 0 0 0-4 4v13a4 4 0 0 1 4-3h5z"/>
+      </symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+        <path d="M8 10h8M8 14h5"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7"/>
+        <path d="m16 16 5 5M10.5 7v3.5L13 12"/>
+      </symbol>
+      <symbol id="icon-notes" viewBox="0 0 24 24">
+        <path d="M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM8 3v18M12 8h4M12 12h4M12 16h2"/>
+      </symbol>
+      <symbol id="icon-dictionary" viewBox="0 0 24 24">
+        <path d="M5 3h14a1 1 0 0 1 1 1v17H6a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM3 18a3 3 0 0 1 3-3h14"/>
+        <path d="m9 11 3-6 3 6M10 9h4"/>
+      </symbol>
+      <symbol id="icon-medal" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="6"/>
+        <path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>
+      </symbol>
+      <symbol id="icon-keyboard" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="3"/>
+        <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/>
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3"/>
+        <path d="M7 3v4M17 3v4M3 11h18m-13 5 3 3 5-6"/>
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="12" cy="12" r="1"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8"/>
+        <path d="m9 11 3 3L21 5"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>
+      </symbol>
+      <symbol id="icon-mountain" viewBox="0 0 24 24">
+        <path d="m2 21 8-16 5 10 3-5 4 11zM7 11l3 2 3-2M10 5V2h6l-2 2 2 2h-6"/>
+      </symbol>
+      <symbol id="icon-flask" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 15h10"/>
+        <path d="M9 18h.01M14 18h.01"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="site-header">
-    <nav class="nav container" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="Linverse 首页">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 6.5c4.5-1 8-.2 12 2.5 4-2.7 7.5-3.5 12-2.5V26c-4.5-1-8-.2-12 2.5C12 25.8 8.5 25 4 26z"/>
-          <path d="M16 9v19M8 12h4M8 16h4M20 12h4M20 16h4"/>
-        </svg>
-        Linverse
-      </a>
+
+  <header class="nav-shell">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="Linverse 首页">Lin<span>verse</span></a>
       <div class="nav-links">
-        <a href="#highlights">三大特色</a>
-        <a href="#demo">看演示</a>
-        <a href="#features">学习工具</a>
-        <a href="#start">项目入口</a>
+        <a href="#demo">演示</a>
+        <a href="#features">功能</a>
+        <a href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <details class="mobile-nav">
-        <summary aria-label="打开站点导航">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-          导航
-        </summary>
-        <div class="mobile-menu" aria-label="站点导航">
-          <a href="#highlights">三大特色</a>
-          <a href="#demo">看演示</a>
-          <a href="#features">学习工具</a>
-          <a href="#start">项目入口</a>
-        </div>
-      </details>
-      <a class="button button-small" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">开始使用</a>
+      <a class="btn btn-primary btn-small" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">开始使用</a>
     </nav>
   </header>
 
-  <main class="sheet container" id="main">
-    <section class="hero section-inner" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <span class="version">Linverse · v0.3.3</span>
-        <p class="hero-label">面向中国高中生的 AI 学习助手</p>
-        <h1 id="hero-title"><span>照着课本讲题，</span><span class="accent">按考试的规矩答题</span></h1>
-        <p class="hero-description">拍下题目，接着追问思路<br>把课本依据与答题过程，一起理清</p>
-        <div class="hero-actions">
-          <a class="button" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">
-            打开 Linverse
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
-          </a>
-          <a class="text-link" href="#demo"><span>先看一道例题</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
-        </div>
+  <main id="main">
+    <header class="hero wrap" aria-labelledby="hero-title">
+      <span class="badge"><span class="status-dot" aria-hidden="true"></span>开源 · v0.3.3 · 持续更新中</span>
+      <h1 id="hero-title">Lin<span>verse</span></h1>
+      <p class="tagline">照着课本讲题<br>按考试的规矩答题</p>
+      <p class="hero-desc">
+        <strong>面向中国高中生的 AI 学习助手</strong><br>
+        拍下题目，接着追问思路<br>
+        把课本依据与答题过程，一起理清
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">
+          开始问一道题
+          <svg class="svg-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">查看开源代码</a>
       </div>
-      <div class="cover-scene" aria-hidden="true">
-        <div class="book">
-          <div class="book-cover">
-            <span class="bookmark"></span>
-            <div class="book-brand">Linverse</div>
-            <div class="book-edition">学习手记</div>
-            <div class="book-title">每一步<br>想清楚</div>
-            <div class="book-rule"></div>
-            <div class="book-caption">课本 · 思路 · 作答</div>
-            <div class="book-bottom">
-              <span>从一道题开始</span>
-              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-.5 7 .5 10 2.5C17 5.5 20 4.5 24 5v17c-4-.5-7 .5-10 2.5C11 22.5 8 21.5 4 22zM14 7.5v17"/></svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="snapshot section-inner" aria-labelledby="snapshot-title">
-      <div class="snapshot-heading">
-        <h2 id="snapshot-title">项目积累</h2>
-        <span>当前版本 v0.3.3</span>
-      </div>
-      <dl class="stats">
+      <div class="stats" role="group" aria-label="项目积累">
         <div class="stat">
-          <dt>知识库内容块</dt>
-          <dd>1116<span>个</span></dd>
-          <dd class="stat-detail">数学 707 块 · 生物 409 块</dd>
+          <p class="stat-num">1116</p>
+          <p class="stat-label">课本知识库内容块</p>
+          <p class="stat-detail">数学 707 块 · 生物 409 块</p>
         </div>
         <div class="stat">
-          <dt>标准问答</dt>
-          <dd>95<span>条</span></dd>
-          <dd class="stat-detail"><span>数学 47 条</span><span>生物 48 条</span></dd>
+          <p class="stat-num">95</p>
+          <p class="stat-label">数学与生物标准问答</p>
+          <p class="stat-detail">数学 47 条 · 生物 48 条</p>
         </div>
         <div class="stat">
-          <dt>成就徽章</dt>
-          <dd>6<span>枚</span></dd>
-          <dd class="stat-detail">初露锋芒 · 七日连击 · 百题斩 · 错题猎手 · 夜之学者 · 登峰造极</dd>
+          <p class="stat-num">6</p>
+          <p class="stat-label">成就徽章，等你点亮</p>
+          <p class="stat-detail">把每天的学习，积累成看得见的进步</p>
         </div>
-        <div class="stat">
-          <dt>课本学科</dt>
-          <dd>2<span>科</span></dd>
-          <dd class="stat-detail">数学 · 生物</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="highlights section-inner" id="highlights" aria-labelledby="highlights-title">
-      <p class="eyebrow">Linverse 的三大特色</p>
-      <h2 class="section-title" id="highlights-title">从问一道题，到看懂依据</h2>
-      <p class="section-description">AI 助手、课本知识库和符号键盘，围绕高中学习里的具体一步来设计</p>
-
-      <div class="specialty-list">
-        <article class="specialty-card" id="ai-tutor">
-          <header class="specialty-heading">
-            <span class="specialty-index">01 / 学习对话</span>
-            <h3>AI 助手<br>把问题讲开</h3>
-            <p>文字、题目照片都能发起提问，也能在回答后继续追问</p>
-          </header>
-          <div class="specialty-body">
-            <p class="detail-intro">把卡住的题目交给助手，再沿着自己的疑问往下问，回答以<strong>流式方式逐步显示</strong>，不必等整段完成才开始读</p>
-            <div class="use-flow" aria-label="提问方式">
-              <div class="flow-item">
-                <span class="flow-number">01</span>
-                <div><strong>打字问</strong><p>输入题目、概念或不理解的步骤，例如“这一步为什么要这样变形？”</p></div>
-              </div>
-              <div class="flow-item">
-                <span class="flow-number">02</span>
-                <div><strong>拍照问</strong><p>把题目拍下来作为问题内容，直接围绕图片里的题目提问</p></div>
-              </div>
-              <div class="flow-item">
-                <span class="flow-number">03</span>
-                <div><strong>继续追问</strong><p>对刚才的回答补问某一步、某个概念，接着把疑惑拆小</p></div>
-              </div>
-            </div>
-            <div class="example-box">
-              <span class="example-label">可选的回答方式</span>
-              <p>按需选择模型，并可使用深度思考或联网搜索，深度思考完成后显示用时，联网搜索默认关闭、只在智谱线路可用</p>
-              <p>解题回答可整理为<strong>结论、关键思路、分步推导、最终答案</strong>，公式与课本依据也可放在相应步骤旁</p>
-              <p>数学证明按“已知→求证→证明”，物理大题按“公式→代入→单位”组织</p>
-            </div>
-            <div class="answer-order" aria-label="解题回答结构示意">
-              <span>结论</span><b>→</b><span>关键思路</span><b>→</b><span>分步推导</span><b>→</b><span>最终答案</span>
-            </div>
-            <div class="example-box">
-              <span class="example-label">自拟题目的回答样式示意</span>
-              <p><strong>思路</strong>　找出和为 −5、积为 6 的两个数</p>
-              <p><strong>推导</strong>　(x − 2)(x − 3) = 0</p>
-              <p><strong>答案</strong>　x = 2 或 x = 3</p>
-              <p class="fine-print">此处用于说明回答结构，不是产品问答记录</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="specialty-card" id="textbook-library">
-          <header class="specialty-heading">
-            <span class="specialty-index">02 / 课本依据</span>
-            <h3>课本知识库<br>回答有出处</h3>
-            <p>围绕数学与生物课本内容组织，让讲解尽量贴近所学知识</p>
-          </header>
-          <div class="specialty-body">
-            <p class="detail-intro">提问时，Linverse 会从已整理的课本知识中寻找相关依据，再结合题目组织回答，当前知识库包含<strong>1116 个内容块</strong>，并整理了<strong>95 条标准问答</strong></p>
-            <div class="knowledge-numbers" aria-label="知识库数据">
-              <div class="knowledge-number"><strong>1116</strong><span>个课本知识内容块<br>供回答时检索参考</span></div>
-              <div class="knowledge-number"><strong>95</strong><span>条标准问答<br>数学 47 条，生物 48 条</span></div>
-            </div>
-            <div class="subject-split" aria-label="标准问答学科分布">
-              <div class="subject-count"><span>数学</span><strong>47 条</strong></div>
-              <div class="subject-count"><span>生物</span><strong>48 条</strong></div>
-            </div>
-            <div class="use-flow" aria-label="课本知识库使用方式">
-              <div class="flow-item">
-                <span class="flow-number">01</span>
-                <div><strong>先提出题目或概念</strong><p>例如把题目步骤发来，或问一个课本知识点哪里不明白</p></div>
-              </div>
-              <div class="flow-item">
-                <span class="flow-number">02</span>
-                <div><strong>对照已收录的课本内容</strong><p>从数学与生物知识库查找能支撑回答的相关内容</p></div>
-              </div>
-              <div class="flow-item">
-                <span class="flow-number">03</span>
-                <div><strong>按考试得分点组织表达</strong><p>把结论、关键步骤和需要说明的知识点分层写清楚</p></div>
-              </div>
-            </div>
-            <div class="citation-card">
-              <h4>正式回答中的课本引用</h4>
-              <dl>
-                <div class="citation-row"><dt>来源</dt><dd>来自知识库实际检索到的课本内容</dd></div>
-                <div class="citation-row"><dt>对应位置</dt><dd>按检索结果呈现书名与对应页码</dd></div>
-                <div class="citation-row"><dt>相关依据</dt><dd>展示与当前问题相关的课本内容片段</dd></div>
-              </dl>
-            </div>
-            <p class="fine-print">引用跟随实际检索结果展示，内容来源于已收录课本，不预造教材信息</p>
-          </div>
-        </article>
-
-        <article class="specialty-card" id="symbol-keyboard">
-          <header class="specialty-heading">
-            <span class="specialty-index">03 / 公式输入</span>
-            <h3>特殊符号键盘<br>公式好输入，也好读</h3>
-            <p>在手机上找常用符号更直接，解题过程中的公式也按数学排版呈现</p>
-          </header>
-          <div class="specialty-body">
-            <p class="detail-intro">遇到输入法不方便打出的字符，可以从符号键盘插入数学、化学和物理常用符号，下方列出的是<strong>符号示例</strong>，用于说明覆盖的学科类型</p>
-            <div class="symbol-groups">
-              <div class="symbol-group">
-                <h4>数学</h4>
-                <div class="symbol-list" aria-label="数学符号示例"><span>≤</span><span>≠</span><span>∑</span><span>√</span><span>∞</span><span>α</span><span>β</span><span>π</span></div>
-              </div>
-              <div class="symbol-group">
-                <h4>化学</h4>
-                <div class="symbol-list" aria-label="化学符号示例"><span>H₂O</span><span>CO₂</span><span>Na⁺</span><span>→</span><span>Δ</span><span>⇌</span></div>
-              </div>
-              <div class="symbol-group">
-                <h4>物理</h4>
-                <div class="symbol-list" aria-label="物理符号示例"><span>v₀</span><span>Δt</span><span>λ</span><span>Ω</span><span>°C</span><span>±</span></div>
-              </div>
-            </div>
-            <p class="fine-print">键盘分 8 组：常用、分数、希腊、关系、集合、微积分、数字、函数，点一下插到光标处</p>
-            <div class="example-box">
-              <span class="example-label">公式显示方式</span>
-              <p>应用中的公式使用 <strong>KaTeX / mhchem</strong> 渲染，数学符号采用 <strong>STIX Two Math</strong> 字体</p>
-              <p>分数上下排布，根号横线覆盖完整的被开方数，让式子层级更容易辨认</p>
-            </div>
-            <div class="formula-samples" aria-label="公式排版示意">
-              <div class="formula-sample">
-                <span>上下排列的分数</span>
-                <span class="math-display"><span class="fraction"><span>a + b</span><span>c</span></span></span>
-              </div>
-              <div class="formula-sample">
-                <span>根号覆盖完整</span>
-                <span class="math-display"><span class="radical">√<span>a² + b²</span></span></span>
-              </div>
-              <div class="formula-sample">
-                <span>化学表达式</span>
-                <span class="math-display">2H₂ + O₂ → 2H₂O</span>
-              </div>
-              <div class="formula-sample">
-                <span>物理量符号</span>
-                <span class="math-display">v = Δx / Δt</span>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
-    </section>
+      <p class="hero-footnote">当前版本 v0.3.3 · 课本知识库覆盖数学、生物 2 科</p>
+    </header>
 
-    <section class="section-inner" id="demo" aria-labelledby="demo-title">
-      <p class="eyebrow">把思路展开</p>
-      <h2 class="section-title" id="demo-title">一题两种依据</h2>
-      <p class="section-description">以下为自拟题目的示例演示，不是真实问答记录，不对应具体教材，也不摘录教材原文</p>
-      <div class="demo-notebook">
-        <div class="problem">
-          <div class="problem-label"><span>数学 · 一元二次方程</span><span class="example-badge">自拟例题</span></div>
-          <h3 class="problem-title">解下面的方程</h3>
-          <p class="equation">x<sup>2</sup> − 5x + 6 = 0</p>
-          <div class="problem-meta"><span class="tag">因式分解</span><span class="tag">示例演示</span></div>
-          <p class="problem-note">先理顺怎么解<br>再了解依据怎样呈现</p>
-        </div>
-        <div class="response">
-          <div class="view-switch" id="view-switch" role="tablist" aria-label="切换例题示例视图" data-view="structure">
-            <button type="button" id="tab-structure" role="tab" aria-selected="true" aria-controls="panel-structure" tabindex="0">看答题结构</button>
-            <button type="button" id="tab-reference" role="tab" aria-selected="false" aria-controls="panel-reference" tabindex="-1">看课本引用</button>
+    <section class="section wrap section-gap" id="demo" aria-labelledby="demo-title">
+      <div class="section-header">
+        <p class="kicker">交互演示</p>
+        <h2 class="sec-title" id="demo-title">课本有出处，答题有章法</h2>
+        <p class="sec-sub">同一道自编题，先看推导怎样展开，再看课本引用怎样呈现</p>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-head">
+          <div class="demo-avatar" aria-hidden="true">L</div>
+          <div>
+            <p class="demo-name">Linverse AI 助手</p>
+            <p class="demo-subtitle">数学 · 一元二次方程</p>
           </div>
-          <div class="panel-stack">
+          <span class="demo-tag">示例演示</span>
+        </div>
+
+        <div class="demo-body">
+          <div class="bubble-user">
+            解方程 <span class="math">x<sup>2</sup> − 5x + 6 = 0</span>
+          </div>
+
+          <div class="demo-switch">
+            <div class="seg" id="view-switch" role="tablist" aria-label="切换例题示例视图" aria-orientation="horizontal">
+              <button type="button" id="tab-structure" role="tab" aria-selected="true" aria-controls="panel-structure" tabindex="0">看答题结构</button>
+              <button type="button" id="tab-reference" role="tab" aria-selected="false" aria-controls="panel-reference" tabindex="-1">看课本引用</button>
+            </div>
+          </div>
+
+          <div class="demo-panel-stack">
             <section class="view-panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" tabindex="0">
-              <p class="panel-label">解题过程示例</p>
-              <h3>把推导一步步写清楚</h3>
-              <ol class="steps">
-                <li class="step">
-                  <span class="step-number" aria-hidden="true">01</span>
-                  <div><p class="step-title">找到合适的两个数</p><p class="step-detail">−2 与 −3 的和为 −5，积为 6</p></div>
+              <p class="panel-label">自编题目 · 解题过程示例</p>
+              <h3>先讲清思路，再一步步求解</h3>
+
+              <p class="answer-lead">
+                <span class="answer-label">结论</span>
+                方程有两个实数根，可以用因式分解法求出
+              </p>
+
+              <h4 class="answer-heading">关键思路</h4>
+              <p class="answer-copy">找出和为 −5、积为 6 的两个数，把二次多项式写成两个一次因式的乘积</p>
+
+              <h4 class="answer-heading">分步推导</h4>
+              <ol class="demo-steps">
+                <li class="demo-step">
+                  <span class="step-index" aria-hidden="true">01</span>
+                  <div>
+                    <p class="step-title">找到合适的两个数</p>
+                    <p class="step-detail">−2 与 −3 的和为 −5，积为 6</p>
+                  </div>
                 </li>
-                <li class="step">
-                  <span class="step-number" aria-hidden="true">02</span>
-                  <div><p class="step-title">把多项式分解为两个因式</p><p class="step-detail math-line">(x − 2)(x − 3) = 0</p></div>
+                <li class="demo-step">
+                  <span class="step-index" aria-hidden="true">02</span>
+                  <div>
+                    <p class="step-title">把多项式分解为两个因式</p>
+                    <p class="step-detail math">(x − 2)(x − 3) = 0</p>
+                  </div>
                 </li>
-                <li class="step">
-                  <span class="step-number" aria-hidden="true">03</span>
-                  <div><p class="step-title">由积为零，分别求根</p><p class="step-detail">x − 2 = 0 或 x − 3 = 0</p></div>
+                <li class="demo-step">
+                  <span class="step-index" aria-hidden="true">03</span>
+                  <div>
+                    <p class="step-title">由积为零，分别求根</p>
+                    <p class="step-detail">至少有一个因式为零，因此 x − 2 = 0 或 x − 3 = 0</p>
+                  </div>
                 </li>
               </ol>
-              <div class="answer"><span class="answer-label">解得</span><span class="answer-value">x<sub>1</sub> = 2</span><span class="answer-value">x<sub>2</sub> = 3</span></div>
-              <p class="panel-note">以上仅为解题步骤示例，不是考试评分点</p>
+
+              <div class="final-answer">
+                <span class="answer-label">最终答案</span>
+                <span class="math">x<sub>1</sub> = 2，x<sub>2</sub> = 3</span>
+              </div>
+              <p class="panel-note">以上仅为解题步骤示例，用于说明回答结构</p>
             </section>
+
             <section class="view-panel" id="panel-reference" role="tabpanel" aria-labelledby="tab-reference" tabindex="0" hidden>
-              <p class="panel-label">课本引用示例</p>
+              <p class="panel-label">课本引用 · 结构示意</p>
               <h3>让引用的来源信息可辨认</h3>
-              <p class="reference-note">仅示意引用结构，未对应具体教材、未摘录教材原文</p>
+              <p class="reference-intro">此处仅示意引用结构，未对应具体教材，未摘录教材原文，也不为上面的自编题指定教材依据</p>
+
               <dl class="reference-fields">
-                <div><dt>教材名称</dt><dd>未指定具体教材</dd></div>
-                <div><dt>章节信息</dt><dd>未绑定教材章节</dd></div>
-                <div><dt>引用内容</dt><dd>未摘录教材原文</dd></div>
+                <div>
+                  <dt>教材名称</dt>
+                  <dd>正式回答按实际检索结果显示书名</dd>
+                </div>
+                <div>
+                  <dt>章节信息</dt>
+                  <dd>正式回答按实际命中的课本内容呈现</dd>
+                </div>
+                <div>
+                  <dt>引用页码</dt>
+                  <dd>正式回答按实际检索结果显示对应书页</dd>
+                </div>
+                <div>
+                  <dt>引用内容</dt>
+                  <dd>本示例未摘录教材原文</dd>
+                </div>
               </dl>
-              <p class="panel-note">这里仅展示引用信息的组织方式，不作为上面例题的教材依据</p>
+
+              <p class="panel-note">正式站的引用来自知识库实际检索到的内容，书名与对应页码跟随检索结果展示</p>
             </section>
           </div>
-          <noscript><p class="panel-note">启用 JavaScript 后可切换查看课本引用结构示例</p></noscript>
+
+          <p class="keyboard-hint">聚焦切换按钮后，可用 ← → 方向键切换视图</p>
+          <noscript>
+            <p class="panel-note">启用 JavaScript 后可切换查看课本引用结构示例</p>
+          </noscript>
         </div>
       </div>
-      <div class="demo-caption"><span>示例演示 · 非真实问答记录</span><span>自拟题目与静态内容，仅用于说明呈现方式</span></div>
+
+      <div class="demo-caption">
+        <strong>示例演示 · 非真实问答记录</strong>
+        <span>自编题目与静态内容，仅用于说明呈现方式</span>
+      </div>
     </section>
 
-    <section class="features section-inner" id="features" aria-labelledby="features-title">
-      <p class="eyebrow">学习日常里的其他工具</p>
-      <h2 class="section-title" id="features-title">提问、整理与日常学习</h2>
-      <p class="section-description">把题目和自己的思路收好，再接着往下学</p>
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="feature-top">
-            <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h5l2-3h6l2 3h5v15H4z"/><circle cx="14" cy="15" r="4"/></svg>
-            <span class="feature-index" aria-hidden="true">01 / 提问</span>
+    <section class="section wrap section-gap" id="features" aria-labelledby="features-title">
+      <div class="section-header">
+        <p class="kicker">功能</p>
+        <h2 class="sec-title" id="features-title">把一道题，学明白</h2>
+        <p class="sec-sub">提问、整理与日常学习，把题目和自己的思路收好，再接着往下学</p>
+      </div>
+
+      <div class="group-label">
+        <h3>AI 答题</h3>
+        <p>把题问明白</p>
+      </div>
+
+      <div class="cards">
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-camera"/></svg>
           </div>
-          <h3>题目，接着问</h3>
-          <p>拍下题目与图像，继续追问解题思路</p>
-          <div class="feature-tags"><span class="tag">拍照问图</span><span class="tag">多轮追问</span></div>
+          <h4>题目，接着问</h4>
+          <p>拍下题目与图像，继续追问解题思路，也能直接打字问概念与步骤</p>
+          <div class="card-tags">
+            <span class="chip">拍照问图</span>
+            <span class="chip">多轮追问</span>
+          </div>
+          <a class="card-link" href="#ai-tutor">
+            了解 AI 助手
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
         </article>
-        <article class="feature">
-          <div class="feature-top">
-            <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="m18 18 6 6M12 8v4l3 2"/></svg>
-            <span class="feature-index" aria-hidden="true">02 / 思考</span>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
           </div>
-          <h3>思路，展开看</h3>
-          <p>自主选择模型，按需使用深度思考与联网搜索</p>
-          <div class="feature-tags"><span class="tag">模型选择</span><span class="tag">思考与搜索</span></div>
+          <h4>课本与规范表达</h4>
+          <p>查看实际检索到的课本引用与对应页码，把结论、思路和推导分层写清楚</p>
+          <div class="formula formula--compact" role="img" aria-label="一元二次方程求根公式，x 等于负 b 加减根号下 b 的平方减四 ac，再除以二 a">
+            <span class="formula-line">
+              x =
+              <span class="fraction">
+                <span class="numerator">−b ± <span class="radical"><span class="root-sign">√</span><span class="root-content">b<sup>2</sup> − 4ac</span></span></span>
+                <span class="denominator">2a</span>
+              </span>
+            </span>
+          </div>
+          <a class="card-link" href="#textbook-library">
+            了解课本知识库
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
         </article>
-        <article class="feature">
-          <div class="feature-top">
-            <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h17v20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v20M13 10h6M13 15h4"/></svg>
-            <span class="feature-index" aria-hidden="true">03 / 整理</span>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-search"/></svg>
           </div>
-          <h3>学过，留得住</h3>
-          <p>用错题本、笔记本与收藏，整理题目和自己的思路</p>
-          <div class="feature-tags"><span class="tag">错题与笔记</span><span class="tag">收藏整理</span></div>
+          <h4>思路，展开看</h4>
+          <p>自主选择模型，按需使用深度思考与联网搜索，回答以流式方式逐步显示</p>
+          <div class="card-note">深度思考完成后显示用时<br>联网搜索默认关闭，只在智谱线路可用</div>
+          <a class="card-link" href="#answer-options">
+            了解回答方式
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
         </article>
-        <article class="feature">
-          <div class="feature-top">
-            <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M9 3v6M19 3v6M4 12h20m-15 6 3 3 6-6"/></svg>
-            <span class="feature-index" aria-hidden="true">04 / 日常</span>
+      </div>
+
+      <div class="group-label">
+        <h3>学习工具</h3>
+        <p>学过，留得住</p>
+      </div>
+
+      <div class="cards">
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-check"/></svg>
           </div>
-          <h3>日常，也有工具</h3>
-          <p>在线与离线词典随手查词，离线内置 59,026 词，学习打卡与成就徽章记录日常</p>
-          <div class="feature-tags"><span class="tag">在线与离线词典</span><span class="tag">打卡与徽章</span></div>
+          <h4>错题本</h4>
+          <p>把做错的题与自己的思路留下，回头看清原本错在哪里</p>
+          <ul class="mini-list">
+            <li>拍照、裁剪或上传题目，保留原图，支持 OCR 识别填入题目</li>
+            <li>按题目、正确答案、错因与科目标签整理，正确答案与错因可留白，答案也可配图</li>
+            <li>按时间、科目或掌握程度查看，标记已掌握，支持批量选择删除</li>
+          </ul>
+          <div class="card-tags">
+            <span class="chip">图文保留</span>
+            <span class="chip">掌握状态</span>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-notes"/></svg>
+          </div>
+          <h4>笔记本</h4>
+          <p>把题目之外的理解写下来，用笔记与收藏整理自己的思路</p>
+          <ul class="mini-list">
+            <li>新建、编辑与插入图片，用标签和搜索找回学过的内容</li>
+            <li>支持背景色、置顶与归档，按自己的习惯整理</li>
+            <li>切换列表或网格视图，支持批量选择删除与归档</li>
+          </ul>
+          <div class="card-tags">
+            <span class="chip">插图与标签</span>
+            <span class="chip">收藏整理</span>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-dictionary"/></svg>
+          </div>
+          <h4>在线与离线词典</h4>
+          <p>日常随手查词，离线词库内置 <strong>59,026 词</strong>，下载后断网也能查询</p>
+          <ul class="mini-list">
+            <li>在线词典默认使用，离线词典作为断网备选，在线查询失败时可回落离线词库</li>
+            <li>查看音标、释义、例句、同义词与词形变化，词性以简写显示</li>
+            <li>保留查词历史与生词本，按记忆曲线复习，支持遮义自测</li>
+          </ul>
+          <div class="card-tags">
+            <span class="chip">59,026 词</span>
+            <span class="chip">生词复习</span>
+          </div>
+        </article>
+
+        <article class="fcard badge-card" aria-labelledby="achievements-title">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-medal"/></svg>
+          </div>
+          <h4 id="achievements-title">打卡与徽章</h4>
+          <p class="badge-intro">日常，也有工具陪你积累，记录每日学习打卡，查看连续打卡天数与刷题量，在个人中心点亮 6 枚成就徽章</p>
+          <p class="badge-intro">个人中心与词典生词本都能打卡，同一天重复打卡只记一次，学习记录按真实日期展示</p>
+
+          <div class="achievement-grid" role="list" aria-label="六枚成就徽章">
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-star"/></svg>
+              <span>初露锋芒</span>
+            </div>
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+              <span>七日连击</span>
+            </div>
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-target"/></svg>
+              <span>百题斩</span>
+            </div>
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-check"/></svg>
+              <span>错题猎手</span>
+            </div>
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-moon"/></svg>
+              <span>夜之学者</span>
+            </div>
+            <div class="achievement" role="listitem">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-mountain"/></svg>
+              <span>登峰造极</span>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="start section-inner" id="start" aria-labelledby="start-title">
-      <div>
-        <p class="eyebrow">从这里，继续学习</p>
-        <h2 class="section-title" id="start-title">下一道题<br>一起想清楚</h2>
-        <p class="section-description">打开 Linverse，或到 GitHub 了解项目</p>
+    <section class="section wrap section-gap" id="ai-tutor" aria-labelledby="ai-title">
+      <div class="section-header">
+        <p class="kicker">特色一 · AI 助手</p>
+        <h2 class="sec-title" id="ai-title">把问题讲开<br>沿着思路继续问</h2>
+        <p class="sec-sub">文字、题目照片都能发起提问，也能在回答后继续追问，回答以<strong>流式方式逐步显示</strong>，不必等整段完成才开始读</p>
       </div>
-      <div class="entry-links" aria-label="项目入口链接">
-        <a class="entry-link" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">
-          <span><strong>打开 Linverse</strong><small>linverse.vercel.app</small></span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+
+      <div class="flow" aria-label="提问三步流程">
+        <article class="fcard">
+          <span class="flow-number">01</span>
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-keyboard"/></svg>
+          </div>
+          <h3>打字问</h3>
+          <p>输入题目、概念或不理解的步骤，把卡住的位置直接说出来</p>
+          <div class="card-note">例如输入“解方程 x² − 5x + 6 = 0”，或问“这一步为什么要这样变形？”</div>
+        </article>
+
+        <article class="fcard">
+          <span class="flow-number">02</span>
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+          </div>
+          <h3>拍照问</h3>
+          <p>把题目拍下来作为问题内容，直接围绕图片里的文字、公式与图像提问</p>
+          <div class="card-note">从输入区的拍照入口选择题目照片，再补一句自己想问的地方</div>
+        </article>
+
+        <article class="fcard">
+          <span class="flow-number">03</span>
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-chat"/></svg>
+          </div>
+          <h3>继续追问</h3>
+          <p>对刚才的回答补问某一步、某个概念，接着把疑惑拆小</p>
+          <div class="card-note">例如接着问“为什么乘积为零，就能分别令两个因式为零？”</div>
+        </article>
+      </div>
+
+      <article class="detail-card" id="answer-options" aria-labelledby="answer-options-title">
+        <h3 id="answer-options-title">按需要选择回答方式</h3>
+        <p>先把问题问清楚，再选择适合这次学习的模型与功能</p>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>模型选择</h4>
+            <p>可选择不同模型回答，支持智谱、DeepSeek、Gemini、OpenAI 与自定义接口，具体模型在设置中选择</p>
+          </div>
+          <div class="detail-item">
+            <h4>深度思考</h4>
+            <p>按需开启深度思考，完成后显示真实用时，让这次回答花了多久一目了然</p>
+          </div>
+          <div class="detail-item">
+            <h4>联网搜索</h4>
+            <p>默认关闭，需要时手动打开，只在智谱线路可用，按需补充网络信息</p>
+          </div>
+        </div>
+
+        <p>聊天记录可以回看，看到回答里的某一步仍有疑问，就在同一段对话里继续问</p>
+      </article>
+
+      <article class="detail-card" aria-labelledby="answer-structure-title">
+        <h3 id="answer-structure-title">从结论到推导，把表达写清楚</h3>
+        <p>解题回答可整理为结论、关键思路、分步推导与最终答案，公式与课本依据也可放在相应步骤旁</p>
+
+        <div class="answer-order" aria-label="结论到关键思路到分步推导到最终答案">
+          <span>结论</span>
+          <b aria-hidden="true">→</b>
+          <span>关键思路</span>
+          <b aria-hidden="true">→</b>
+          <span>分步推导</span>
+          <b aria-hidden="true">→</b>
+          <span>最终答案</span>
+        </div>
+
+        <div class="format-note">
+          <p><strong>数学证明</strong>　按“已知→求证→证明”组织，把条件、目标与论证过程分清楚</p>
+          <p><strong>物理大题</strong>　按“公式→代入→单位”组织，把用到的关系、计算过程与单位写完整</p>
+        </div>
+
+        <div class="example-box">
+          <span class="example-label">自编题目的回答样式示意</span>
+          <p><strong>题目</strong>　x² − 5x + 6 = 0</p>
+          <p><strong>结论</strong>　方程有两个实数根，可用因式分解法求解</p>
+          <p><strong>关键思路</strong>　找出和为 −5、积为 6 的两个数</p>
+          <p><strong>分步推导</strong>　−2 与 −3 满足条件，所以 (x − 2)(x − 3) = 0，再分别令两个因式为零</p>
+          <p><strong>最终答案</strong>　x = 2 或 x = 3</p>
+          <p class="fine-print">此处用于说明回答结构，不是产品问答记录</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section wrap section-gap" id="textbook-library" aria-labelledby="library-title">
+      <div class="section-header">
+        <p class="kicker">特色二 · 课本知识库与引用</p>
+        <h2 class="sec-title" id="library-title">讲解贴近所学<br>回答有据可查</h2>
+        <p class="sec-sub">围绕数学与生物 <strong>2 科</strong>整理课本知识，当前包含 <strong>1116 个内容块</strong>与 <strong>95 条标准问答</strong>，提问时先寻找相关依据，再结合题目组织回答</p>
+      </div>
+
+      <div class="cards">
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          </div>
+          <div class="knowledge-count">707<small>块</small></div>
+          <h3>数学知识内容</h3>
+          <p>数学知识库包含 444 个文字块与 263 个教学插图块，文字与图像中的知识一起保留</p>
+          <div class="card-note"><strong>47 条标准问答</strong><br>围绕已整理的课本知识，提供经过校准的回答参考</div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          </div>
+          <div class="knowledge-count">409<small>块</small></div>
+          <h3>生物知识内容</h3>
+          <p>生物必修一 205 块、生物必修二 204 块，与数学知识共同构成当前的课本知识库</p>
+          <div class="card-note"><strong>48 条标准问答</strong><br>与数学 47 条合计 95 条，围绕相关问题提供标准回答参考</div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          </div>
+          <div class="knowledge-count">5<small>块</small></div>
+          <h3>检索相关依据</h3>
+          <p>查课本时结合语义与关键词检索，取 5 块相关内容作为候选依据，再围绕当前问题组织回答</p>
+          <div class="card-note">命中相关标准问答时参考校准答案，引用跟随实际检索结果呈现</div>
+        </article>
+      </div>
+
+      <article class="detail-card" aria-labelledby="library-flow-title">
+        <h3 id="library-flow-title">从一个问题，找到能支撑它的内容</h3>
+        <p>查课本默认开启，先对照已收录的知识，再把结论、关键步骤和需要说明的知识点分层写清楚</p>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="flow-number">01</span>
+            <h4>提出题目或概念</h4>
+            <p>把题目步骤发来，或说清一个课本知识点哪里不明白</p>
+          </div>
+          <div class="detail-item">
+            <span class="flow-number">02</span>
+            <h4>检索已收录的课本</h4>
+            <p>从数学与生物知识库寻找相关内容，取 5 块候选依据，结合当前问题判断怎样使用</p>
+          </div>
+          <div class="detail-item">
+            <span class="flow-number">03</span>
+            <h4>组织回答并标注出处</h4>
+            <p>把思路、步骤与相关知识点分层表达，正式引用给出实际检索到的书名与对应页码</p>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <span class="example-label">提问与检索流程示意</span>
+          <p><strong>例如提问</strong>　集合与元素有什么关系？</p>
+          <p><strong>接着检索</strong>　寻找已收录课本中与这个问题相关的知识内容</p>
+          <p><strong>组织讲解</strong>　围绕实际命中的依据说明概念，并按检索结果呈现来源信息</p>
+          <p class="fine-print">这里只说明使用流程，不预设某本教材、某一页或某段原文</p>
+        </div>
+      </article>
+
+      <article class="detail-card" aria-labelledby="citation-title">
+        <h3 id="citation-title">正式回答中的课本引用</h3>
+        <p>引用来自实际检索，不预造教材信息，书名、位置与相关内容共同说明这段讲解依据什么</p>
+
+        <dl class="citation-fields">
+          <div>
+            <dt>来源</dt>
+            <dd>来自知识库实际检索到的课本内容</dd>
+          </div>
+          <div>
+            <dt>对应位置</dt>
+            <dd>按检索结果呈现书名与对应页码，便于对照手中的课本</dd>
+          </div>
+          <div>
+            <dt>相关依据</dt>
+            <dd>展示与当前问题相关的课本内容片段，帮助核对讲解的来路</dd>
+          </div>
+        </dl>
+
+        <p>课本里的教学插图同样属于知识内容，函数图像、几何图与结构图中的信息，也应在整理时保留</p>
+        <p class="fine-print">引用跟随实际检索结果展示，页面中的演示只说明引用结构，不提供虚构书名、页码或教材摘录</p>
+      </article>
+    </section>
+
+    <section class="section wrap section-gap" id="symbol-keyboard" aria-labelledby="keyboard-title">
+      <div class="section-header">
+        <p class="kicker">特色三 · 特殊符号键盘与公式显示</p>
+        <h2 class="sec-title" id="keyboard-title">公式好输入<br>每一步也好读</h2>
+        <p class="sec-sub">在手机上找常用符号更直接，键盘分成 <strong>8 组</strong>，点一下插到光标处，解题过程中的公式也按数学排版呈现</p>
+      </div>
+
+      <div class="symbol-groups" aria-label="特殊符号键盘的八个分组">
+        <article class="symbol-group">
+          <h3>常用</h3>
+          <p>常用运算、括号与基础符号</p>
+          <div class="symbol-list" aria-label="常用符号示例">
+            <span>+</span><span>−</span><span>×</span><span>÷</span><span>±</span><span>√</span><span>( )</span><span>♀</span><span>♂</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>分数</h3>
+          <p>斜杠式输入与标准分数模板</p>
+          <div class="symbol-list" aria-label="分数输入示例">
+            <span class="fraction-key" aria-label="二分之一">
+              <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>
+            </span>
+            <span class="fraction-key" aria-label="a 加 b 除以 c">
+              <span class="fraction"><span class="numerator">a + b</span><span class="denominator">c</span></span>
+            </span>
+            <span class="word-key">a/b</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>希腊</h3>
+          <p>数学与物理里常见的希腊字母</p>
+          <div class="symbol-list" aria-label="希腊字母示例">
+            <span>α</span><span>β</span><span>γ</span><span>Δ</span><span>θ</span><span>λ</span><span>π</span><span>Ω</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>关系</h3>
+          <p>比较、相等与几何关系</p>
+          <div class="symbol-list" aria-label="关系符号示例">
+            <span>=</span><span>≠</span><span>&lt;</span><span>&gt;</span><span>≤</span><span>≥</span><span>⊥</span><span>∥</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>集合</h3>
+          <p>元素、集合运算与常见数集</p>
+          <div class="symbol-list" aria-label="集合符号示例">
+            <span>∈</span><span>∉</span><span>∅</span><span>∩</span><span>∪</span><span>⊆</span><span>⊇</span><span>ℝ</span><span>{ }</span><span>|</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>微积分</h3>
+          <p>求和、积分与变化量表达</p>
+          <div class="symbol-list" aria-label="微积分符号示例">
+            <span>∑</span><span>∫</span><span>∂</span><span>∇</span><span>∞</span><span>dx</span><span>dy</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>数字</h3>
+          <p>数字与小数输入，也能直接退格</p>
+          <div class="symbol-list" aria-label="数字输入示例">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0.5</span><span>⌫</span>
+          </div>
+        </article>
+
+        <article class="symbol-group">
+          <h3>函数</h3>
+          <p>函数、三角函数与对数表达</p>
+          <div class="symbol-list" aria-label="函数符号示例">
+            <span class="word-key">f(x)</span><span class="word-key">sin</span><span class="word-key">cos</span><span class="word-key">tan</span><span class="word-key">log</span><span class="word-key">ln</span><span class="word-key">lg</span><span>e</span>
+          </div>
+        </article>
+      </div>
+
+      <article class="detail-card" aria-labelledby="keyboard-usage-title">
+        <h3 id="keyboard-usage-title">在需要写公式的地方，顺手插入</h3>
+        <p>符号键盘可用于 AI 助手输入框、错题本的题目与答案等输入区，以及笔记本正文</p>
+        <ol class="usage-steps">
+          <li><strong>打开符号键盘</strong>　在输入区使用 ∑ 入口，先定位准备插入的位置</li>
+          <li><strong>选择分组与符号</strong>　在常用、分数、希腊、关系、集合、微积分、数字、函数中选择需要的内容</li>
+          <li><strong>接着输入或修改</strong>　符号插到光标处，标准分数模板可从分子处继续填写，各组提供退格操作</li>
+        </ol>
+        <div class="example-box">
+          <span class="example-label">输入方式示意</span>
+          <p><strong>例如写一个分数</strong>　先定位光标，进入分数组插入标准模板，再填写分子 a + b 与分母 c</p>
+          <p><strong>例如补一个关系</strong>　进入关系组插入 ≤，不用在普通输入法里反复寻找</p>
+          <p class="fine-print">上方展示分组与代表符号，实际输入在 Linverse 正式站中使用</p>
+        </div>
+      </article>
+
+      <article class="detail-card" aria-labelledby="formula-title">
+        <h3 id="formula-title">输入之后，公式也要清楚地显示</h3>
+        <p>Linverse 正式站中的公式使用 <strong>KaTeX / mhchem</strong> 渲染，数学符号采用 <strong>STIX Two Math</strong> 字体，分数上下叠排，根号横线覆盖完整的被开方数，让式子的层级更容易辨认</p>
+        <p>数学、化学与物理表达都围绕阅读来排版，下面用静态示例展示分数、根号与学科符号</p>
+
+        <div class="formula-samples">
+          <article class="fcard">
+            <div class="icon">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-keyboard"/></svg>
+            </div>
+            <h4>数学表达</h4>
+            <p>分子在上、分母在下，根号覆盖完整表达式</p>
+            <div class="formula" role="img" aria-label="分数示例，a 加 b 除以 c">
+              <span class="fraction">
+                <span class="numerator">a + b</span>
+                <span class="denominator">c</span>
+              </span>
+            </div>
+            <div class="formula" role="img" aria-label="根号示例，根号下 a 的平方加 b 的平方">
+              <span class="radical">
+                <span class="root-sign">√</span>
+                <span class="root-content">a<sup>2</sup> + b<sup>2</sup></span>
+              </span>
+            </div>
+            <p class="formula-caption">常见符号：≤、≠、∑、√、∞、α、β、π</p>
+          </article>
+
+          <article class="fcard">
+            <div class="icon">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-flask"/></svg>
+            </div>
+            <h4>化学表达</h4>
+            <p>元素、下标、电荷与反应方向保持清晰</p>
+            <div class="formula" role="img" aria-label="化学表达式，二氢加氧生成二水">
+              <span class="formula-line">2H₂ + O₂ → 2H₂O</span>
+            </div>
+            <p class="formula-caption">符号示例：H₂O、CO₂、Na⁺、→、Δ、⇌</p>
+          </article>
+
+          <article class="fcard">
+            <div class="icon">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-target"/></svg>
+            </div>
+            <h4>物理表达</h4>
+            <p>物理量、下标与变化量读起来更直接</p>
+            <div class="formula" role="img" aria-label="物理表达式，v 等于位移变化量除以时间变化量">
+              <span class="formula-line">
+                v =
+                <span class="fraction">
+                  <span class="numerator">Δx</span>
+                  <span class="denominator">Δt</span>
+                </span>
+              </span>
+            </div>
+            <p class="formula-caption">符号示例：v₀、Δt、λ、Ω、°C、±</p>
+          </article>
+        </div>
+      </article>
+    </section>
+
+    <section class="section wrap section-gap" id="start" aria-labelledby="start-title">
+      <div class="manifesto">
+        <p class="kicker">Linverse 的坚持</p>
+        <h2 id="start-title">让学习有依据<br>让作答<span>有章法</span></h2>
+        <p class="manifesto-copy">从一道题开始，把思路一步步弄清楚<br>下一道题，一起想清楚</p>
+        <a class="btn btn-primary" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">
+          开始使用
+          <svg class="svg-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
         </a>
-        <a class="entry-link" href="https://linverse.us.ci" target="_blank" rel="noopener noreferrer">
-          <span><strong>短域名入口</strong><small>linverse.us.ci</small></span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
-        </a>
-        <a class="entry-link" href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">
-          <span><strong>GitHub 开源仓库</strong><small>KevinLin-Luozhidong/Linverse</small></span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
-        </a>
+
+        <div class="entry-links" aria-label="三个项目入口">
+          <a class="entry-link" href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>打开 Linverse</strong>
+              <small>linverse.vercel.app</small>
+            </span>
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+          <a class="entry-link" href="https://linverse.us.ci" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>短域名入口</strong>
+              <small>linverse.us.ci</small>
+            </span>
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+          <a class="entry-link" href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">
+            <span>
+              <strong>GitHub 开源仓库</strong>
+              <small>KevinLin-Luozhidong/Linverse</small>
+            </span>
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <p><span class="footer-name">Linverse</span> · 面向中国高中生的 AI 学习助手</p>
-    <p>由 Kevin Lin 开发并维护 · v0.3.3</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="foot-brand" href="#top" aria-label="返回 Linverse 页面顶部">Lin<span>verse</span></a>
+          <p class="foot-tag">照着课本讲题，按考试的规矩答题<br>面向中国高中生的 AI 学习助手</p>
+          <p class="foot-tag">由 Kevin Lin 开发并维护</p>
+          <p class="foot-version">当前版本 v0.3.3<br>Vercel + Supabase 驱动</p>
+        </div>
+        <nav class="foot-col" aria-label="使用入口">
+          <h3>使用</h3>
+          <a href="https://linverse.vercel.app" target="_blank" rel="noopener noreferrer">正式站 linverse.vercel.app</a>
+          <a href="https://linverse.us.ci" target="_blank" rel="noopener noreferrer">短域名 linverse.us.ci</a>
+          <a href="#demo">交互演示</a>
+          <a href="#features">功能一览</a>
+        </nav>
+        <nav class="foot-col" aria-label="项目与特色">
+          <h3>项目</h3>
+          <a href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+          <a href="#ai-tutor">AI 助手</a>
+          <a href="#textbook-library">课本知识库与引用</a>
+          <a href="#symbol-keyboard">特殊符号键盘与公式显示</a>
+        </nav>
+      </div>
+      <p class="foot-bottom">© 2026 Linverse · AI 学习助手</p>
+    </div>
   </footer>
+
   <script>
     (() => {
       'use strict';
@@ -753,13 +1227,6 @@
       const tabList = document.getElementById('view-switch');
       const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
       const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-      const mobileNav = document.querySelector('.mobile-nav');
-
-      mobileNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileNav.open = false;
-        });
-      });
 
       function activateTab(activeIndex, moveFocus = false) {
         tabs.forEach((tab, index) => {
@@ -768,19 +1235,27 @@
           tab.tabIndex = selected ? 0 : -1;
           panels[index].hidden = !selected;
         });
-        tabList.dataset.view = activeIndex === 0 ? 'structure' : 'reference';
-        if (moveFocus) tabs[activeIndex].focus();
+
+        if (moveFocus) {
+          tabs[activeIndex].focus();
+        }
       }
 
       tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateTab(index));
+        tab.addEventListener('click', () => {
+          activateTab(index);
+        });
       });
 
       tabList.addEventListener('keydown', (event) => {
         const currentIndex = tabs.indexOf(event.target);
-        if (currentIndex === -1) return;
+
+        if (currentIndex === -1) {
+          return;
+        }
 
         let nextIndex;
+
         switch (event.key) {
           case 'ArrowRight':
             nextIndex = (currentIndex + 1) % tabs.length;
@@ -797,6 +1272,7 @@
           default:
             return;
         }
+
         event.preventDefault();
         activateTab(nextIndex, true);
       });
