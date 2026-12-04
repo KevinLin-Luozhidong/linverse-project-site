@@ -499,7 +499,8 @@
     <nav class="nav" aria-label="主导航">
       <a class="brand" href="#top" aria-label="Linverse 首页">Lin<span>verse</span></a>
       <div class="nav-links">
-        <a href="#demo">演示</a>
+        <a href="#textbook-library">课本依据</a>
+        <a href="#demo">答题演示</a>
         <a href="#features">功能</a>
         <a href="https://github.com/KevinLin-Luozhidong/Linverse" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -511,11 +512,11 @@
     <header class="hero wrap" aria-labelledby="hero-title">
       <span class="badge"><span class="status-dot" aria-hidden="true"></span>开源 · v0.3.3</span>
       <h1 id="hero-title">Lin<span>verse</span></h1>
-      <p class="tagline">照着课本讲题<br>按考试的规矩答题</p>
+      <p class="tagline">先找教材依据<br>再按考试规范作答</p>
       <p class="hero-desc">
         <strong>面向中国高中生的 AI 学习助手网站</strong><br>
-        先查人教版高中教材，再按考试规范生成标准答案<br>
-        文字或拍照提问，引用贴出课本页码，点开直接对照原书
+        教材相关问题先查已收录的人教版高中教材<br>
+        按题型组织标准答案；命中引用可点页码回原书核对
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://linverse.us.ci" target="_blank" rel="noopener noreferrer">
@@ -548,6 +549,77 @@
       </div>
       <p class="hero-footnote">当前版本 v0.3.3 · 课本库已收录数学与生物</p>
     </header>
+
+    <section class="section wrap section-gap" id="textbook-library" aria-labelledby="library-title">
+      <div class="section-header">
+        <p class="kicker">特色二 · 课本知识库与引用</p>
+        <h2 class="sec-title" id="library-title">先找人教版教材依据<br>再作答，最后点页码核对</h2>
+        <p class="sec-sub">查课本开启时会检索已收录教材，并按相关性筛选候选内容；<strong>被判定为题外的问题不会拼入教材上下文</strong>。向量检索失败时仍保留关键词兜底；引用对应实际返回结果，不承诺逐句标注。</p>
+      </div>
+
+      <div class="cards">
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          </div>
+          <div class="knowledge-count">707<small>块</small></div>
+          <h3>人教A版高中数学必修第一册</h3>
+          <p>444 个文字块与 263 个教学插图块；插图按图中内容与知识点转写后向量化入库</p>
+          <div class="card-note"><strong>47 条标准问答</strong><br>根据已入库课本整理并校准</div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          </div>
+          <div class="knowledge-count">409<small>块</small></div>
+          <h3>人教版高中生物学两册</h3>
+          <p>人教版高中生物学必修1《分子与细胞》205 块；人教版高中生物学必修2《遗传与进化》204 块</p>
+          <div class="card-note"><strong>48 条标准问答</strong><br>命中生物 FAQ 时，答案逐字照抄教材原文</div>
+        </article>
+
+        <article class="fcard">
+          <div class="icon">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          </div>
+          <div class="knowledge-count">5<small>块</small></div>
+          <h3>检索候选</h3>
+          <p>2048 维向量检索与关键词检索经 RRF 融合排序，取前 5 个候选知识块</p>
+          <div class="card-note">候选内容还要经过相关性筛选，引用按实际检索结果展示</div>
+        </article>
+      </div>
+
+      <article class="detail-card" aria-labelledby="library-flow-title">
+        <h3 id="library-flow-title">找依据 → 规范作答 → 点页码核对</h3>
+        <p>不是把通用闲聊包装成课本答案：先检索相关教材，再按题型组织回答，并把可核对的出处放在回答旁。</p>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="flow-number">01</span>
+            <h4>从三本已收录教材找相关依据</h4>
+            <p>向量与关键词两路检索，经 RRF 融合取前 5 个候选；向量结果按余弦距离 &lt; 0.6 筛选。向量结果全被过滤且无标准问答命中时，整轮不拼课本上下文；向量检索失败时保留关键词兜底。同一会话的短句追问会结合前文生成检索条件。</p>
+          </div>
+          <div class="detail-item">
+            <span class="flow-number">02</span>
+            <h4>按考试规范组织标准答案</h4>
+            <p>数学证明按“已知→求证→证明”，物理大题按“公式→代入→单位”；回答可按结论、关键思路、分步推导、最终答案展开。命中校准问答时采用标准答案，答案逐字照抄教材原文。</p>
+          </div>
+          <div class="detail-item">
+            <span class="flow-number">03</span>
+            <h4>点引用行回到原书对应页</h4>
+            <p>引用按实际命中内容显示书名、章节与书页；点击后在站内 pdf.js 阅读浮层跳到对应原书页。页码按书页与 PDF 偏移换算，前言跳 PDF 第 1 页。</p>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <span class="example-label">引用与查阅说明</span>
+          <p><strong>引用格式</strong>　（参考：《书名》第X页）；书名和页码取自真实检索结果，不编造出处</p>
+          <p><strong>知识库列表</strong>　知识块按页码排序，显示“第 X–Y 页”，可查看课本内容</p>
+          <p><strong>历史会话</strong>　引用随回答保存，重新打开历史会话仍可查看</p>
+          <p class="fine-print">数学与生物共 95 条标准问答：数学 47 条、生物 48 条。引用只对应实际命中的教材内容，不代表答案每一句都有独立页码。</p>
+        </div>
+      </article>
+    </section>
 
     <section class="section wrap section-gap" id="demo" aria-labelledby="demo-title">
       <div class="section-header">
@@ -912,100 +984,6 @@
           <p><strong>最终答案</strong>　x = 2 或 x = 3</p>
           <p class="fine-print">此处用于说明回答结构，不是产品问答记录</p>
         </div>
-      </article>
-    </section>
-
-    <section class="section wrap section-gap" id="textbook-library" aria-labelledby="library-title">
-      <div class="section-header">
-        <p class="kicker">特色二 · 课本知识库与引用</p>
-        <h2 class="sec-title" id="library-title">答案来自人教版课本<br>每一句都有页码可查</h2>
-        <p class="sec-sub">知识库就是<strong>人教版高中教材</strong>：数学必修第一册、生物必修 1 与必修 2，共 <strong>1116 个知识块</strong>与 <strong>95 条标准问答</strong>；回答按考试规范组织成标准答案，引用带书名、章节与页码</p>
-      </div>
-
-      <div class="cards">
-        <article class="fcard">
-          <div class="icon">
-            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
-          </div>
-          <div class="knowledge-count">707<small>块</small></div>
-          <h3>数学知识内容</h3>
-          <p>人教A版高中数学必修第一册：444 个文字块与 263 个教学插图块；插图按“画了什么、讲哪个知识点”转写后向量化入库</p>
-          <div class="card-note"><strong>47 条标准问答</strong><br>根据已入库课本整理、校准，命中后优先采用标准答案</div>
-        </article>
-
-        <article class="fcard">
-          <div class="icon">
-            <svg class="svg-icon" aria-hidden="true"><use href="#icon-book"/></svg>
-          </div>
-          <div class="knowledge-count">409<small>块</small></div>
-          <h3>生物知识内容</h3>
-          <p>人教版高中生物学必修 1《分子与细胞》205 块、必修 2《遗传与进化》204 块，合计 409 个课本知识块</p>
-          <div class="card-note"><strong>48 条标准问答</strong><br>与数学 47 条合计 95 条，命中后采用校准答案</div>
-        </article>
-
-        <article class="fcard">
-          <div class="icon">
-            <svg class="svg-icon" aria-hidden="true"><use href="#icon-search"/></svg>
-          </div>
-          <div class="knowledge-count">5<small>块</small></div>
-          <h3>候选知识块</h3>
-          <p>向量检索匹配语义，关键词检索匹配字面术语，经 RRF 融合排序后取 top 5 知识块</p>
-          <div class="card-note">候选块用于提供依据；命中标准问答时采用校准答案，引用随实际检索结果展示</div>
-        </article>
-      </div>
-
-      <article class="detail-card" aria-labelledby="library-flow-title">
-        <h3 id="library-flow-title">查课本：检索、校准与来源标注</h3>
-        <p>查课本默认开启，知识块采用 2048 维向量；短句追问会结合前文用户问题生成检索条件</p>
-
-        <div class="detail-grid">
-          <div class="detail-item">
-            <span class="flow-number">01</span>
-            <h4>提出题目或概念</h4>
-            <p>输入题目、概念或步骤，也可对同一会话里的回答继续追问</p>
-          </div>
-          <div class="detail-item">
-            <span class="flow-number">02</span>
-            <h4>检索已收录的课本</h4>
-            <p>向量与关键词两路检索，经 RRF 融合取 top 5 候选块，同页同类型内容去重</p>
-          </div>
-          <div class="detail-item">
-            <span class="flow-number">03</span>
-            <h4>组织回答并标注出处</h4>
-            <p>依据实际命中的内容讲解，命中标准问答时采用校准答案，标注书名与书页</p>
-          </div>
-        </div>
-
-        <div class="example-box">
-          <span class="example-label">提问与检索流程示意</span>
-          <p><strong>例如提问</strong>　集合与元素有什么关系？</p>
-          <p><strong>接着检索</strong>　寻找已收录课本中与这个问题相关的知识内容</p>
-          <p><strong>组织讲解</strong>　围绕实际命中的依据说明概念，并按检索结果呈现来源信息</p>
-          <p class="fine-print">这里只说明使用流程，不预设某本教材、某一页或某段原文</p>
-        </div>
-      </article>
-
-      <article class="detail-card" aria-labelledby="citation-title">
-        <h3 id="citation-title">正式回答中的课本引用</h3>
-        <p>引用信息取自命中的课本知识块，页码按书页标注；点引用行直接打开原书 PDF，跳到对应页</p>
-
-        <dl class="citation-fields">
-          <div>
-            <dt>教材名称</dt>
-            <dd>引用块显示实际检索命中的教材书名</dd>
-          </div>
-          <div>
-            <dt>章节与书页</dt>
-            <dd>章节名与书页页码来自知识块，点开直接跳到原书对应页，自己对照</dd>
-          </div>
-          <div>
-            <dt>历史会话</dt>
-            <dd>引用随回答保存，重新打开历史会话仍可查看</dd>
-          </div>
-        </dl>
-
-        <p>数学教学插图已按图中内容与知识点转写入库，参与同一套检索</p>
-        <p class="fine-print">本页引用面板仅示意结构；具体书名、页码与内容以实际检索结果为准</p>
       </article>
     </section>
 
